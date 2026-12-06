@@ -1,1 +1,20 @@
 *{box-sizing:border-box}body{margin:0;background:#f5f5f2;color:#20241f;font:16px system-ui,sans-serif}.wrap{max-width:1050px;margin:auto;padding:0 24px}header{background:#dcecd5;padding:34px 0 22px}h1{font-size:clamp(32px,6vw,52px);margin:10px 0}header p{color:#4b5c49}.eyebrow{font-size:12px;letter-spacing:.15em;font-weight:800;color:#527052}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}button{border:0;border-radius:12px;background:#214c36;color:white;padding:12px 16px;font:inherit;font-weight:650;cursor:pointer}nav button{background:white;color:#214c36}button:disabled{opacity:.4;cursor:default}.notice{background:#fff5d7;border-radius:12px;padding:14px;margin:24px 0;color:#6a5423;font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}.card,.panel{background:white;border:1px solid #e5e9e2;border-radius:20px;padding:16px}.card{cursor:pointer}.card img{width:100%;height:180px;object-fit:contain;border-radius:12px}.card h3{margin:12px 0 5px}.muted{color:#728072;font-size:14px}.detail-img{width:220px;height:220px;object-fit:contain;float:right}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #edf0eb;padding:13px 0}.row strong{display:block}.row button{white-space:nowrap}.back{background:#e8eee5;color:#294c36;margin-bottom:16px}.admin-product{margin-bottom:14px}.inputs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.inputs input{width:80px;padding:9px;border:1px solid #ced8ca;border-radius:8px;font:inherit}.empty{padding:30px 0;color:#728072}footer{text-align:center;padding:45px 20px;color:#849084;font-size:13px}@media(max-width:520px){.wrap{padding:0 16px}.grid{grid-template-columns:repeat(2,1fr)}.card img{height:130px}.detail-img{width:120px;height:120px}}
+
+/* Adaptive controls and readable rows */
+.row > div:first-child { min-width: 0; overflow-wrap: anywhere; }
+.quantity { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; flex: 0 0 auto; }
+.quantity button { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; font-size: 20px; }
+nav button { min-height: 44px; }
+input { max-width: 100%; }
+@media (max-width: 520px) {
+  header { padding: 24px 0 18px; }
+  header h1 { font-size: 32px; }
+  nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  nav button { padding: 10px 4px; font-size: 13px; overflow-wrap: anywhere; }
+  .panel { padding: 14px; }
+  .row { gap: 8px; }
+  .quantity { gap: 5px; }
+  .quantity button { width: 40px; height: 40px; }
+  .admin-product .row { flex-wrap: wrap; }
+  .admin-product .inputs { flex-wrap: wrap; }
+}
