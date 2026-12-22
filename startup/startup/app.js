@@ -28,3 +28,33 @@ async function loadStats(){const el=document.getElementById('stats');if(!el)retu
 trackEvent('catalog');
 
 try { let visitor=localStorage.getItem('catalogVisitorId'); if(!visitor){visitor=crypto.randomUUID();localStorage.setItem('catalogVisitorId',visitor)} client.rpc('register_catalog_visitor',{visitor}).then(()=>{}); } catch(e) { /* Counting is optional if browser storage is unavailable. */ }
+async function trackVisitor() {
+  try {
+    const tg = window.Telegram?.WebApp;
+    tg?.ready();
+    const user = tg?.initDataUnsafe?.user;
+    if (!user?.id) {
+      alert('NO_TG_USER');
+      return;
+    }
+
+    const { error } = await client
+      .from('catalog_visitors')
+      .upsert(
+        {
+          telegram_id: user.id,
+          username: user.username || null,
+          first_name: user.first_name || null,
+          last_seen: new Date().toISOString()
+        },
+        { onConflict: 'telegram_id' }
+      );
+
+    if (error) alert('SUPABASE_ERR: ' + error.message);
+  } catch (e) {
+    alert('JS_ERR: ' + (e?.message || e));
+  }
+}
+
+trackVisitor();
+
