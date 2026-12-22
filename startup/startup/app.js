@@ -67,7 +67,14 @@ async function trackVisitor() {
         { onConflict: 'telegram_id' }
       );
 
-    if (error) alert('SUPABASE_ERR: ' + error.message);
+    if (error) {
+  alert(
+    'ERR ' + (error.code || '') + ': ' + error.message +
+    ' | details: ' + (error.details || '') +
+    ' | hint: ' + (error.hint || '')
+  );
+}
+
   } catch (e) {
     alert('JS_ERR: ' + (e?.message || e));
   }
