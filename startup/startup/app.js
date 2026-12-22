@@ -55,18 +55,11 @@ async function trackVisitor() {
       return;
     }
 
-    const { error } = await client
-      .from('catalog_visitors')
-      .upsert(
-        {
-          telegram_id: user.id,
-          username: user.username || null,
-          first_name: user.first_name || null,
-          last_seen: new Date().toISOString()
-        },
-        { onConflict: 'telegram_id' }
-      );
-
+    const { error } = await client.rpc('track_visitor', {
+  p_telegram_id: Number(user.id),
+  p_username: user.username || null,
+  p_first_name: user.first_name || null
+});
     if (error) {
   alert(
     'ERR ' + (error.code || '') + ': ' + error.message +
