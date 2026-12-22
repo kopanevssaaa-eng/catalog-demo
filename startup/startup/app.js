@@ -54,7 +54,8 @@ async function trackVisitor() {
       alert('NO_USER | hash len: ' + location.hash.length);
       return;
     }
-const { error } = await client
+
+    const { error } = await client
       .from('catalog_visitors')
       .upsert(
         {
