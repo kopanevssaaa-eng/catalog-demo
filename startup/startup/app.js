@@ -51,7 +51,6 @@ async function trackVisitor() {
     }
 
     if (!user?.id) {
-      alert('NO_USER | hash len: ' + location.hash.length);
       return;
     }
 
@@ -61,7 +60,7 @@ async function trackVisitor() {
   p_first_name: user.first_name || null
 });
     if (error) {
-  alert(
+  console.error(
     'ERR ' + (error.code || '') + ': ' + error.message +
     ' | details: ' + (error.details || '') +
     ' | hint: ' + (error.hint || '')
@@ -69,7 +68,7 @@ async function trackVisitor() {
 }
 
   } catch (e) {
-    alert('JS_ERR: ' + (e?.message || e));
+    console.error('JS_ERR: ' + (e?.message || e));
   }
 }
 trackVisitor();
