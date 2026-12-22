@@ -40,8 +40,11 @@ async function trackVisitor() {
     }
 
     if (!user?.id) {
-      alert('NO_USER | initData len: ' + (tg?.initData?.length || 0));
-      return;
+      alert(
+  'plat: ' + (tg?.platform || 'none') +
+  '\nhash len: ' + location.hash.length +
+  '\nurl: ' + location.href.slice(0, 90)
+);
     }
 
     const { error } = await client
