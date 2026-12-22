@@ -32,9 +32,15 @@ async function trackVisitor() {
   try {
     const tg = window.Telegram?.WebApp;
     tg?.ready();
-    const user = tg?.initDataUnsafe?.user;
+
+    let user = tg?.initDataUnsafe?.user;
+    if (!user?.id && tg?.initData) {
+      const rawUser = new URLSearchParams(tg.initData).get('user');
+      if (rawUser) user = JSON.parse(rawUser);
+    }
+
     if (!user?.id) {
-      alert('NO_TG_USER');
+      alert('NO_USER | initData len: ' + (tg?.initData?.length || 0));
       return;
     }
 
@@ -55,6 +61,5 @@ async function trackVisitor() {
     alert('JS_ERR: ' + (e?.message || e));
   }
 }
-
 trackVisitor();
 
