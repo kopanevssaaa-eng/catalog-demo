@@ -1,0 +1,34 @@
+name: Broadcast
+
+on:
+  workflow_dispatch:
+    inputs:
+      message:
+        description: 'Текст рассылки'
+        required: true
+        default: 'Появился новый товар в Dark Store — загляните посмотреть.'
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send messages
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_IDS: ${{ secrets.CHAT_IDS }}
+          MSG: ${{ github.event.inputs.message }}
+        run: |
+          echo "$CHAT_IDS" | tr ',;' '\n' | while IFS= read -r id; do
+            id=$(echo "$id" | tr -d '[:space:]')
+            [ -z "$id" ] && continue
+            code=$(curl -sS -o /tmp/tg_resp.json -w "%{http_code}" -X POST \
+              "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+              --data-urlencode "chat_id=${id}" \
+              --data-urlencode "text=${MSG}")
+            if [ "$code" -eq 200 ]; then
+              echo "OK"
+            else
+              echo "FAIL (HTTP $code)"
+            fi
+            sleep 0.1
+          done
