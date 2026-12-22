@@ -34,20 +34,27 @@ async function trackVisitor() {
     tg?.ready();
 
     let user = tg?.initDataUnsafe?.user;
+
     if (!user?.id && tg?.initData) {
       const rawUser = new URLSearchParams(tg.initData).get('user');
       if (rawUser) user = JSON.parse(rawUser);
     }
 
-    if (!user?.id) {
-      alert(
-  'plat: ' + (tg?.platform || 'none') +
-  '\nhash len: ' + location.hash.length +
-  '\nurl: ' + location.href.slice(0, 90)
-);
+    if (!user?.id && location.hash) {
+      const hashStr = location.hash.replace(/^#/, '');
+      const hashParams = new URLSearchParams(hashStr);
+      const tgWebAppData = hashParams.get('tgWebAppData');
+      if (tgWebAppData) {
+        const rawUser = new URLSearchParams(decodeURIComponent(tgWebAppData)).get('user');
+        if (rawUser) user = JSON.parse(rawUser);
+      }
     }
 
-    const { error } = await client
+    if (!user?.id) {
+      alert('NO_USER | hash len: ' + location.hash.length);
+      return;
+    }
+const { error } = await client
       .from('catalog_visitors')
       .upsert(
         {
@@ -65,4 +72,3 @@ async function trackVisitor() {
   }
 }
 trackVisitor();
-
